@@ -4,7 +4,9 @@ A single-player strategy game about turning a small UK street gang into a mafia 
 
 ## Play it
 
-Download `dist/Manor-offline.html` and open it in a browser. It is the whole game in one file. Your progress is saved in that browser, so clearing its data wipes the save.
+Play in a browser: https://pinkpasty.github.io/Manor/
+
+Or download `dist/Manor-offline.html` and open it in a browser. It is the whole game in one file. Your progress is saved in that browser, so clearing its data wipes the save.
 
 To run it from the source, open `index.html` through a local web server:
 
