@@ -1,0 +1,45 @@
+# Manor
+
+A single-player strategy game about turning a small UK street gang into a mafia family, played night by night. It has no adverts, no purchases and no timers, and it works offline.
+
+## Play it
+
+Download `dist/Manor-offline.html` and open it in a browser. It is the whole game in one file. Your progress is saved in that browser, so clearing its data wipes the save.
+
+To run it from the source, open `index.html` through a local web server:
+
+```
+python3 -m http.server
+```
+
+## What is in it
+
+- A story in 4 chapters, 18 parts and 92 goals, then endless chapters after that
+- Turn-based battles on a grid, settled with a 20-sided dice
+- Debts, deals, break-ins, big scores and supply lines
+- Choices that change the story later on
+- A tutorial for new players, and a How to play section in the menu
+
+## Files
+
+| File | What it does |
+|---|---|
+| `index.html` | The page and its styles |
+| `engine.js` | The main rules: money, crew, turf, families, chapters |
+| `play.js` | Nights, moves, deals, debts and jobs |
+| `battle.js`, `dice.js`, `drive.js` | Battles, dice rolls and the car chase |
+| `story.js`, `drama.js`, `tales.js`, `breakins.js` | Goals, conversations and events |
+| `lines.js`, `premises.js`, `cabinet.js` | The Lines, buildings and businesses, research and trophies |
+| `tutor.js` | The tutorial and the How to play section |
+| `art.js`, `ui.js` | Pictures and everything on screen |
+| `s/`, `f/`, `i/`, `t/` | Places, faces, icons and fonts |
+
+There is no build step. The scripts load in the order listed in `index.html`. A new script has to be added there and in `tools/offline.py`.
+
+## After a change
+
+```
+python3 tools/offline.py      # remake the offline file
+node tests/scenes.js          # check every conversation
+node tests/playthrough.js     # play the whole story and time each chapter
+```
