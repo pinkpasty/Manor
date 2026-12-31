@@ -44,7 +44,7 @@ There is no build step. The scripts load in the order listed in `index.html`. A 
 ## After a change
 
 ```
-python3 tools/offline.py      # remake the offline file
+python3 tools/release.py      # stamp a new version and remake the offline file
 node tests/scenes.js          # check every conversation
 node tests/arms.js            # check arms dealers and joint hits
 node tests/playthrough.js     # play the whole story and time each chapter
