@@ -1,6 +1,6 @@
 // Plays the whole story and prints which night each chapter finishes. Run: node tests/playthrough.js
 process.chdir(__dirname);
-require('../engine.js');require('../tales.js');require('../breakins.js');require('../story.js');require('../cabinet.js');require('../premises.js');require('../drama.js');require('../lines.js');require('../play.js');require('../battle.js');require('../arms.js');require('../firm.js');const g=G,P=G.PLAY,A=G.A;
+require('../engine.js');require('../tales.js');require('../breakins.js');require('../story.js');require('../cabinet.js');require('../premises.js');require('../drama.js');require('../lines.js');require('../play.js');require('../battle.js');require('../arms.js');require('../firm.js');require('../bank.js');require('../work.js');const g=G,P=G.PLAY,A=G.A;
 function fight(s){const B=g.BAT,b=s.sc;if(b.over){A.settle(s);return}B.plan(s,'ambush');let r=0;while(!b.over&&r++<20){for(const u of B.alive(b,0))if(u.n>0&&!b.over){B.go(b,u,[]);B.check(b)}if(!b.over)B.turn(b)}A.settle(s)}
 function run(mode,skill){const s=P.setup(g.fresh('x','#fff',mode));let ms=[],lost=0,by={},spent0;
 const track=(k,f)=>{const c=s.cash;f();by[k]=(by[k]||0)+s.cash-c};

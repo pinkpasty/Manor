@@ -16,7 +16,7 @@ python3 -m http.server
 
 ## What is in it
 
-- A story in 4 chapters, 18 parts and 96 goals, then endless chapters after that
+- A story in 4 chapters, 18 parts and 98 goals, then endless chapters after that
 - Turn-based battles on a grid, settled with a 20-sided dice
 - Debts, deals, break-ins, big scores and supply lines
 - Arms dealers, and hits planned with a family you are close to
@@ -36,6 +36,8 @@ python3 -m http.server
 | `lines.js`, `premises.js`, `cabinet.js` | The Lines, buildings and businesses, research and trophies |
 | `arms.js` | Arms dealers, the armoury and hits with other families |
 | `firm.js` | Loyalty, top jobs, your desk and how the families get on with each other |
+| `bank.js` | Bank jobs you plan and kit out yourself, and cars stolen to order |
+| `work.js` | Shop hold-ups, security work, shakedowns and deliveries |
 | `tutor.js` | The tutorial and the How to play section |
 | `alive.js` | The moving map: traffic, boats, trains, weather and police |
 | `art.js`, `ui.js` | Pictures and everything on screen |
@@ -50,5 +52,6 @@ python3 tools/release.py      # stamp a new version and remake the offline file
 node tests/scenes.js          # check every conversation
 node tests/arms.js            # check arms dealers and joint hits
 node tests/firm.js            # check loyalty and the desk
+node tests/bank.js            # check bank jobs, cars and odd jobs
 node tests/playthrough.js     # play the whole story and time each chapter
 ```
