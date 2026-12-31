@@ -286,7 +286,7 @@ function draw() {
     put('strip', strip()); put('mo', ART.map(S, sheet && ['dist', 'plan'].includes(sheet.name) ? +sheet.x : -1)); put('panel', PANEL[tab]());
     put('nav', [['turf', 'Turf'], ['hq', 'HQ'], ['crew', 'Crew'], ['jobs', 'Jobs'], ['fam', 'Families']].map(([i, n]) => `<button type="button" data-a="tab" data-x="${i}" class="${tab === i ? 'on' : ''}" ${tab === i ? 'aria-current="page"' : ''}>${ART.ICON[i]}${n}</button>`).join(''));
     tipNow = G.tip({ s: S, sheet: sheet && sheet.name, x: sheet && sheet.x, tab, sc: S.sc, busy: !!disp || rolling || !!driving });
-    const les = tipNow && tipNow.les; put('coach', !sheet && tipNow ? coach(tipNow) : ''); if (sheet) put('sh', (les ? coach(tipNow) : '') + SHEET[sheet.name](sheet.x)); $('dlg').classList.toggle('co', !!(sheet && les)); glow();
+    const les = tipNow && tipNow.les; put('coach', !sheet && tipNow ? coach(tipNow) : ''); if (sheet) put('sh', (les ? coach(tipNow) : '') + SHEET[sheet.name](sheet.x)); $('dlg').classList.toggle('co', !!(sheet && les)); glow(); lift();
   }
   document.body.classList.toggle('turf', tab === 'turf'); live();
 }
@@ -298,7 +298,8 @@ function moved(w, a, here) { // money and the rest never change without you seei
     if (i === 0 && d < 0) parts.push(`${money(-d)} spent`); if (i === 1 && d < 0) parts.push(`${k(-d)} supplies used`); if (i === 2 && d < -1) parts.push(`heat down ${-d}`); if (i === 3 && d < 0) parts.push(`${-d} favour${d < -1 ? 's' : ''} used`); });
   if (wonT.length) { toast(wonT.length > 1 ? `${wonT.length} new trophies. See the trophy room on the HQ page` : `Trophy: ${wonT[0]}`); wonT = []; } else if (said) toast(said); else if (here && DID[a] && parts.length) toast(`${DID[a]}. ${parts.join(', ')}.`.replace(/\. (.)/, (z, c) => '. ' + c.toUpperCase()));
 }
-let tt; function toast(m, no) { const t = $('toast'); t.className = no ? 'no' : ''; t.textContent = m; t.style.bottom = $('coach').offsetHeight ? $('bar').offsetHeight + $('nav').offsetHeight + $('coach').offsetHeight + 10 + 'px' : ''; if (t.matches(':popover-open')) t.hidePopover(); t.showPopover(); clearTimeout(tt); tt = setTimeout(() => t.hidePopover(), 2400); }
+const lift = () => { $('toast').style.bottom = $('coach').offsetHeight ? $('bar').offsetHeight + $('nav').offsetHeight + $('coach').offsetHeight + 10 + 'px' : ''; };
+let tt; function toast(m, no) { const t = $('toast'); t.className = no ? 'no' : ''; t.textContent = m; lift(); if (t.matches(':popover-open')) t.hidePopover(); t.showPopover(); clearTimeout(tt); tt = setTimeout(() => t.hidePopover(), 2400); }
 function pop() { if (sheet || !S) return; const last = (S.scn && S.scn.id === 'vic2') || (S.scq && S.scq[0] === 'vic2'); if (S.sc && !S.reps.length) { open('sc'); return; } if ((!S.reps.length || last) && G.speak(S)) { open('scn'); return; } if (S.reps.length) { const i = Math.max(0, S.reps.findIndex(r => r.type !== 'find')); open('rep', S.reps.splice(i, 1)[0]); } }
 // ---- input
 async function sayGo(i) { // a choice in a scene, with a throw of the die if it needs one
