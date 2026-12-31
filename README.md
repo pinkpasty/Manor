@@ -35,6 +35,7 @@ python3 -m http.server
 | `lines.js`, `premises.js`, `cabinet.js` | The Lines, buildings and businesses, research and trophies |
 | `arms.js` | Arms dealers, the armoury and hits with other families |
 | `tutor.js` | The tutorial and the How to play section |
+| `alive.js` | The moving map: traffic, boats, trains, weather and police |
 | `art.js`, `ui.js` | Pictures and everything on screen |
 | `s/`, `f/`, `i/`, `t/` | Places, faces, icons and fonts |
 

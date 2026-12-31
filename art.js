@@ -69,5 +69,5 @@ const hq = r => IMG(FILE('s/' + ['lockup', 'pub', 'club', 'casino', 'manor'][r] 
 const face = id => { const o = /^p([mf])(\d+)$/.exec(id); return IMG(FILE('f/' + (o ? (o[1] === 'f' ? 'w' : 'm') + (o[2] % 6 + 1) : id) + '.jpg'), 320, 320); };
 const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${p}</svg>`;
 const ICON = { turf: I('<path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>'), hq: I('<path d="M4 21V8l8-5 8 5v13zM9 21v-6h6v6M9 10h.01M15 10h.01"/>'), crew: I('<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20q0-7 6.500-7t6.500 7M16 5a3.500 3.500 0 010 6.500M18 14q3.500 1 3.500 6"/>'), jobs: I('<path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/>'), fam: I('<circle cx="5" cy="10" r="2.600"/><circle cx="10" cy="7.500" r="2.600"/><circle cx="15" cy="7.500" r="2.600"/><circle cx="20" cy="10" r="2.300"/><path d="M4 14q2 5 8 5t9-5l-3-1H7z"/>'), menu: I('<path d="M4 7h16M4 12h16M4 17h16"/>') };
-window.ART = { file: FILE, unit, prem, scene, map, field, squad, FILE, mapBase, bld, hq, HQN, face, ICON };
+window.ART = { SHAPES, file: FILE, unit, prem, scene, map, field, squad, FILE, mapBase, bld, hq, HQN, face, ICON };
 })();

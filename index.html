@@ -27,8 +27,8 @@ small,.s{font-size:14px;color:var(--soft)}
 #strip button.obj{background:linear-gradient(90deg,#2c2a21,#201f1a);color:var(--ivory)}#strip em{font-style:normal;color:#d3b070}#strip button small{display:inline}#strip button{border-radius:0;border-width:0 0 2px;border-color:#6f6149;box-shadow:none;width:100%;text-align:left;font-size:17px;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 12px}
 #main{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
 #scroll{overflow-y:auto;overscroll-behavior:contain}
-#map{background:#0c0d0e}#mw{position:relative;aspect-ratio:1449/2097;width:100%;max-width:640px;margin:auto}#mw img,#mo,#mo svg{position:absolute;inset:0;width:100%;height:100%}
-#map g[data-a]{cursor:pointer}
+#map{background:#0c0d0e}#mw{position:relative;aspect-ratio:1449/2097;width:100%;max-width:640px;margin:auto}#mw img,#live,#mo,#mo svg{position:absolute;inset:0;width:100%;height:100%}
+#map g[data-a]{cursor:pointer}#live{pointer-events:none}
 #panel{padding:14px 12px 24px;display:grid;gap:12px;align-content:start}
 #bar{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#17191c;border-top:2px solid #5c503b;padding:5px 5px 5px 12px}#bar .num{font-size:20px}
 #nav{display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(#1c1f23,#111316);border-top:1px solid #3a3529;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -99,7 +99,7 @@ body:not(.kb) :focus{outline:none}#sh:focus{outline:none}
 .file #sh>button{margin:4px 12px 16px;width:calc(100% - 24px)}.nt{margin:0 14px;background:#f3df7d;color:#2a2410;padding:12px 14px;transform:rotate(-.6deg);box-shadow:0 3px 8px #0006;display:grid;gap:7px;font:15px/1.45 "Special Elite","Courier New",monospace}
 </style>
 <div id="app"><header id="top"></header><div id="strip"></div>
-<main id="main"><div id="map"><div id="mw"><img id="mbase" alt=""><div id="mo"></div></div></div><div id="scroll"><div id="panel"></div></div></main><div id="coach"></div><div id="bar"></div><nav id="nav" aria-label="Sections"></nav></div>
+<main id="main"><div id="map"><div id="mw"><img id="mbase" alt=""><div id="mo"></div><canvas id="live" aria-hidden="true"></canvas></div></div><div id="scroll"><div id="panel"></div></div></main><div id="coach"></div><div id="bar"></div><nav id="nav" aria-label="Sections"></nav></div>
 <dialog id="dlg"><div id="sh" tabindex="-1" autofocus></div></dialog>
 <div id="start"><div id="poster"></div>
 <form id="sf"><div><h1>Manor</h1><p>You have a lock-up and thirteen people who trust you. Four families hold the rest of the city.</p></div>
@@ -110,5 +110,5 @@ body:not(.kb) :focus{outline:none}#sh:focus{outline:none}
 <fieldset><legend><small>First time playing?</small></legend><div class="seg two" id="tu"></div></fieldset>
 <button type="submit" id="begin">Start a new game</button></form></div>
 <div id="toast" popover="manual" role="status"></div>
-<script src="engine.js"></script><script src="tales.js"></script><script src="breakins.js"></script><script src="story.js"></script><script src="cabinet.js"></script><script src="premises.js"></script><script src="drama.js"></script><script src="lines.js"></script><script src="play.js"></script><script src="battle.js"></script><script src="arms.js"></script><script src="tutor.js"></script><script src="dice.js"></script><script src="drive.js"></script><script src="art.js"></script><script src="ui.js"></script>
+<script src="engine.js"></script><script src="tales.js"></script><script src="breakins.js"></script><script src="story.js"></script><script src="cabinet.js"></script><script src="premises.js"></script><script src="drama.js"></script><script src="lines.js"></script><script src="play.js"></script><script src="battle.js"></script><script src="arms.js"></script><script src="tutor.js"></script><script src="dice.js"></script><script src="drive.js"></script><script src="art.js"></script><script src="alive.js"></script><script src="ui.js"></script>
 </body></html>
