@@ -232,7 +232,7 @@ function log(s, m, k = '') { s.log.unshift({ m, k, t: s.now, a: s.auto ? 1 : 0, 
 function mods(s, lead) {
   const m = { h: 1, r: 1, s: 1 }, l = lead && s.lt[lead];
   T.forEach(t => m[t] = (1 + .1 * (s.res[t] || 0)) * (1 + .06 * s.b.gym) * (s.rank >= 4 ? 1.15 : 1) * (1 + .06 * pk(s, 'hard')) * (setOn(s, 'gloves') ? 1.04 : 1) * (1 + root.G.bon(s, 'str') / 100) * (root.G.kitMul ? root.G.kitMul(s, t) : 1));
-  if (l) { T.forEach(t => m[t] *= 1 + .03 * l.lv + .02 * l.kit + (LT[lead].pk === 'boss' ? .2 : 0) + (l.sp === 'fight' ? .05 * l.st : 0) + .03 * ((s.bond && s.bond[lead]) || 0)); m[LT[lead].t] *= 1.1 + .02 * l.lv + .03 * l.kit; T.forEach(t => m[t] *= 1 + worn(s, lead, 'all') / 100); m[LT[lead].t] *= 1 + worn(s, lead, 'own') / 100; }
+  if (l) { T.forEach(t => m[t] *= 1 + .03 * l.lv + .02 * l.kit + (LT[lead].pk === 'boss' ? .2 : 0) + (l.sp === 'fight' ? .05 * l.st : 0) + (root.G.loyK ? root.G.loyK(s, lead) : 0)); m[LT[lead].t] *= 1.1 + .02 * l.lv + .03 * l.kit; T.forEach(t => m[t] *= 1 + worn(s, lead, 'all') / 100); m[LT[lead].t] *= 1 + worn(s, lead, 'own') / 100; }
   return m;
 }
 function power(f, foe, m, edge = .5) {
