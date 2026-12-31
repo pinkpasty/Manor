@@ -16,9 +16,10 @@ python3 -m http.server
 
 ## What is in it
 
-- A story in 4 chapters, 18 parts and 92 goals, then endless chapters after that
+- A story in 4 chapters, 18 parts and 94 goals, then endless chapters after that
 - Turn-based battles on a grid, settled with a 20-sided dice
 - Debts, deals, break-ins, big scores and supply lines
+- Arms dealers, and hits planned with a family you are close to
 - Choices that change the story later on
 - A tutorial for new players, and a How to play section in the menu
 
@@ -32,6 +33,7 @@ python3 -m http.server
 | `battle.js`, `dice.js`, `drive.js` | Battles, dice rolls and the car chase |
 | `story.js`, `drama.js`, `tales.js`, `breakins.js` | Goals, conversations and events |
 | `lines.js`, `premises.js`, `cabinet.js` | The Lines, buildings and businesses, research and trophies |
+| `arms.js` | Arms dealers, the armoury and hits with other families |
 | `tutor.js` | The tutorial and the How to play section |
 | `art.js`, `ui.js` | Pictures and everything on screen |
 | `s/`, `f/`, `i/`, `t/` | Places, faces, icons and fonts |
@@ -43,5 +45,6 @@ There is no build step. The scripts load in the order listed in `index.html`. A 
 ```
 python3 tools/offline.py      # remake the offline file
 node tests/scenes.js          # check every conversation
+node tests/arms.js            # check arms dealers and joint hits
 node tests/playthrough.js     # play the whole story and time each chapter
 ```

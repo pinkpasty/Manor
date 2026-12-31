@@ -231,7 +231,7 @@ function log(s, m, k = '') { s.log.unshift({ m, k, t: s.now, a: s.auto ? 1 : 0, 
 // ---- fighting
 function mods(s, lead) {
   const m = { h: 1, r: 1, s: 1 }, l = lead && s.lt[lead];
-  T.forEach(t => m[t] = (1 + .1 * (s.res[t] || 0)) * (1 + .06 * s.b.gym) * (s.rank >= 4 ? 1.15 : 1) * (1 + .06 * pk(s, 'hard')) * (setOn(s, 'gloves') ? 1.04 : 1) * (1 + root.G.bon(s, 'str') / 100));
+  T.forEach(t => m[t] = (1 + .1 * (s.res[t] || 0)) * (1 + .06 * s.b.gym) * (s.rank >= 4 ? 1.15 : 1) * (1 + .06 * pk(s, 'hard')) * (setOn(s, 'gloves') ? 1.04 : 1) * (1 + root.G.bon(s, 'str') / 100) * (root.G.kitMul ? root.G.kitMul(s, t) : 1));
   if (l) { T.forEach(t => m[t] *= 1 + .03 * l.lv + .02 * l.kit + (LT[lead].pk === 'boss' ? .2 : 0) + (l.sp === 'fight' ? .05 * l.st : 0) + .03 * ((s.bond && s.bond[lead]) || 0)); m[LT[lead].t] *= 1.1 + .02 * l.lv + .03 * l.kit; T.forEach(t => m[t] *= 1 + worn(s, lead, 'all') / 100); m[LT[lead].t] *= 1 + worn(s, lead, 'own') / 100; }
   return m;
 }
@@ -273,7 +273,7 @@ function resolveMarch(s, q) {
   const d = s.d[q.d], from = d.o;
   if (from === 'me') { T.forEach(t => s.crew[t] += q.f[t]); return; }
   const o = odds(s, q.d, q.f, q.lead); const c = q.res || clash(o.a, o.b), pk = LT[q.lead].pk;
-  const la = q.res ? c.la : hit(q.f, c.la * (pk === 'care' ? .75 : 1)), lb = q.res ? c.lb : hit(d.g, c.lb), foe = { ...d.g }; wound(s, la);
+  const la = q.res ? c.la : hit(q.f, c.la * (pk === 'care' ? .75 : 1) * (s.kitOn && s.kitOn.vests ? (s.kitOn.vests === 2 ? .88 : .75) : 1)), lb = q.res ? c.lb : hit(d.g, c.lb), foe = { ...d.g }; wound(s, la);
   rest(s, { h: q.f.h - la.h, r: q.f.r - la.r, s: q.f.s - la.s }); T.forEach(t => { d.g[t] -= lb[t]; });
   if (pk !== 'quiet') s.heat = clamp(s.heat + (from === 'none' ? 3 : 6), 0, 100);
   const rep = { type: 'att', d: q.d, from, win: c.win, a: o.a, b: o.b, f: q.f, foe, la, lb, lead: q.lead, why: c.why };
@@ -403,8 +403,8 @@ function tick(s, dt) {
     if (s.heat > 60 && rnd() < (s.heat - 55) / 90) {
       const k = Math.max(.1, (1 - .06 * s.b.sol) * (1 - root.G.bon(s, 'raid') / 100)), c = Math.round(Math.max(0, s.cash - safeCash(s)) * .2 * k), u = Math.round(s.sup * .15 * k), l = hit(s.crew, .06 * k);
       s.cash -= c; s.sup -= u; T.forEach(t => s.crew[t] -= l[t]); s.heat = clamp(s.heat - 40, 0, 100); s.st.raids++;
-      const dr = (s.goods || []).filter(g => g.drug); if (dr.length) { s.goods = s.goods.filter(g => !g.drug); s.tab = s.tab.filter(o => o.t !== 'buy' || s.goods.some(g => g.id === o.id)); } own(s).forEach(i => { s.d[i].line = 0; });
-      s.reps.push({ type: 'raid', cash: c, sup: u, crew: sum(l), drugs: dr.map(g => g.n) }); log(s, 'Police raid. They took ' + money(c), 'bad');
+      const dr = (s.goods || []).filter(g => g.drug); if (dr.length) { s.goods = s.goods.filter(g => !g.drug); s.tab = s.tab.filter(o => o.t !== 'buy' || s.goods.some(g => g.id === o.id)); } own(s).forEach(i => { s.d[i].line = 0; }); const ar = root.G.raidArms ? root.G.raidArms(s) : 0;
+      s.reps.push({ type: 'raid', arms: ar, cash: c, sup: u, crew: sum(l), drugs: dr.map(g => g.n) }); log(s, 'Police raid. They took ' + money(c), 'bad');
     }
   }
   if (s.now >= s.nextEv && !s.ev) {

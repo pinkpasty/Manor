@@ -63,7 +63,7 @@ input[type=text]{width:100%;font:600 18px Barlow,sans-serif;min-height:48px;bord
 #start[hidden]{display:none}#poster{width:100%;height:min(27vh,460px);-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}#poster img{width:100%;height:100%;object-fit:cover}
 #start form{width:min(460px,100%);padding:0 18px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;margin-top:-8px}
 #start h1{font-size:64px;color:var(--ivory)}fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}legend{padding:0 0 6px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sw{display:flex;gap:10px}.sw button{width:48px;padding:0}.seg button:not(.on){background:var(--card);color:var(--ivory)}.sw .on{outline:3px solid #fff;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.sw button{padding:0;min-height:42px}.cr8{flex:none}.b2{display:grid!important;grid-template-columns:1fr 1fr}.ht{grid-column:1/-1;display:grid;gap:8px}.seg button:not(.on){background:var(--card);color:var(--ivory)}.sw .on{outline:3px solid #fff;outline-offset:2px}
 #toast{pointer-events:none;width:max-content;box-shadow:0 4px 18px #000a;position:fixed;left:50%;bottom:calc(134px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ivory);color:var(--ink);padding:10px 16px;border-radius:6px;font-weight:600;max-width:90vw;z-index:9;border:0;margin:0;inset-block-start:auto}#toast.no{background:#7f1812;color:#fff}#toast:not(:popover-open){display:none}
 @keyframes pulse{50%{opacity:.35}}.pulse{animation:pulse 1.4s infinite}
 .ob{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}.ob:first-child{border:0}.ob>span{flex:1}.ob.dn{color:var(--soft);text-decoration:line-through}.ob button{flex:none}
@@ -105,10 +105,10 @@ body:not(.kb) :focus{outline:none}#sh:focus{outline:none}
 <form id="sf"><div><h1>Manor</h1><p>You have a lock-up and thirteen people who trust you. Four families hold the rest of the city.</p></div>
 <button type="button" id="cont" hidden>Continue</button>
 <label><small>Your crew’s name</small><input type="text" id="crewname" maxlength="24" value="The Gallows Hill Mob" autocomplete="off"></label>
-<fieldset><legend><small>Your colour</small></legend><div class="sw" id="sw"></div></fieldset>
+<fieldset><legend><small>Your colour</small></legend><div class="sw" id="sw"></div><small id="swn"></small></fieldset>
 <fieldset><legend><small>How tough are the other families?</small></legend><div class="seg" id="seg"></div></fieldset>
 <fieldset><legend><small>First time playing?</small></legend><div class="seg two" id="tu"></div></fieldset>
 <button type="submit" id="begin">Start a new game</button></form></div>
 <div id="toast" popover="manual" role="status"></div>
-<script src="engine.js"></script><script src="tales.js"></script><script src="breakins.js"></script><script src="story.js"></script><script src="cabinet.js"></script><script src="premises.js"></script><script src="drama.js"></script><script src="lines.js"></script><script src="play.js"></script><script src="battle.js"></script><script src="tutor.js"></script><script src="dice.js"></script><script src="drive.js"></script><script src="art.js"></script><script src="ui.js"></script>
+<script src="engine.js"></script><script src="tales.js"></script><script src="breakins.js"></script><script src="story.js"></script><script src="cabinet.js"></script><script src="premises.js"></script><script src="drama.js"></script><script src="lines.js"></script><script src="play.js"></script><script src="battle.js"></script><script src="arms.js"></script><script src="tutor.js"></script><script src="dice.js"></script><script src="drive.js"></script><script src="art.js"></script><script src="ui.js"></script>
 </body></html>
