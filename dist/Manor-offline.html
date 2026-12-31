@@ -2083,12 +2083,12 @@ G.tip = c => {
   if (l) { T.now = l.id; return { id: l.id, t: l.t, x: l.x, hi: l.hi || '', go: 'Got it', les: 1 }; }
   if (!rest.length) return null;
   if (s.sc && !c.sheet) return { id: 'back', t: 'You’ve left something half done', x: 'Carry on where you were first. It’s waiting on the Jobs page.', tab: 'jobs', hi: '#panel [data-a=resume]', n: 0 };
-  let q = rest.find(q => !q.on || q.on(s)); if (!q) return null; if (q.id === 'fin' && rest.length > 1) q = null;
+  let q = rest.find(q => !q.on || q.on(s)); if (!q) return null; if (q.id === 'fin' && !Z.hq) q = null; T.fin = q && q.id === 'fin' ? 1 : 0;
   const need = q && (typeof q.mv === 'function' ? q.mv(s) : q.mv || 0); if (q && need > left(s)) q = rest.find(z => !z.mv && !z.go && z.id !== 'end' && z.id !== 'hq' && (!z.on || z.on(s)) && (z.id !== 'train' || G.can(s, G.tCost(s, 5)))) || { id: 'late', t: 'Not enough moves left', x: () => `That takes ${need === 1 ? 'a move' : need + ' moves'}, and you’ve got ${left(s) || 'none'}. End the night and do it tomorrow.`, hi: '#bar [data-a=end]' };
   if (!q) return null; const f = v => typeof v === 'function' ? v(s) : v || '';
   return { id: q.id, t: q.t, x: q.x(s), tab: f(q.tab), hi: f(q.hi), hs: q.hs || '', go: q.go, n: STEPS.length - rest.length + 1, of: STEPS.length };
 };
-G.tipDone = s => { const T = s.tut; if (!T) return; if (T.now) { T.seen[T.now] = 1; T.now = 0; return; } const q = STEPS.find(q => !T.seen[q.id]); if (q && q.go) T.seen[q.id] = 1; };
+G.tipDone = s => { const T = s.tut; if (!T) return; if (T.now) { T.seen[T.now] = 1; T.now = 0; return; } if (T.fin) { STEPS.forEach(q => { T.seen[q.id] = 1; }); T.fin = 0; return; } const q = STEPS.find(q => !T.seen[q.id]); if (q && q.go) T.seen[q.id] = 1; };
 G.teach = (s, on) => { s.tut = on ? { seen: {} } : { ...(s.tut || {}), off: 1, now: 0 }; };
 // ---- the book: [title, one line, paragraphs]
 G.BOOK = [
