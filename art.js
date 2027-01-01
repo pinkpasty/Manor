@@ -22,7 +22,7 @@ const NAMES = [[195,235],[529,235],[875,239],[1226,218],[198,532],[528,537],[883
 const mapBase = () => FILE('city.jpg');
 function map(s, sel) {
   const colr = o => o === 'me' ? s.col : F[o] ? F[o].col : '#cfc6ad', font = 'font-family="Barlow Condensed,Arial Narrow,sans-serif" text-anchor="middle"';
-  let o = '<svg viewBox="0 0 1449 2097" role="group" aria-label="City map">', top = '';
+  let o = '<svg viewBox="0 0 1449 2097" role="group" aria-label="City map">', top = '', mk = '';
   D.forEach((d, i) => {
     const t = s.d[i], c = colr(t.o), mine = t.o === 'me', none = t.o === 'none', go = G.reach(s, i), [mx, my] = NAMES[i], inc = s.inc.find(a => a.d === i), path = 'M' + SHAPES[i].map(p => p.join(' ')).join('L') + 'Z', home = i === G.HOME;
     o += `<g data-a="dist" data-x="${i}" tabindex="0" role="button" aria-label="${d.n}"><path d="${path}" fill="${c}" fill-opacity="${none ? 0 : mine ? .17 : .13}" stroke="${c}" stroke-opacity="${none ? .12 : .95}" stroke-width="${none ? 3 : 7}" stroke-linejoin="round"/>${go ? `<path d="${path}" fill="none" stroke="#ffe9b8" stroke-width="7" stroke-dasharray="26 16"/>` : ''}${sel === i ? `<path d="${path}" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="9"/>` : ''}${inc ? `<path class="pulse" d="${path}" fill="#e02b20" fill-opacity=".34" stroke="#ff4536" stroke-width="9"/>` : ''}</g>`;
@@ -30,7 +30,8 @@ function map(s, sel) {
     let tag = '', st = ['#14181bdd', '#cfc6ad', '#efe6cf']; if (inc) { tag = 'Under attack'; st = ['#7d1712', '#ff8b80', '#fff']; } else if (mine && t.biz && t.till >= G.tillMax(s, i) * .5) { tag = 'Collect'; st = ['#12301fdd', '#6fbf8a', '#c9f0d3']; } else if (home) { tag = 'Your HQ'; st = ['#d9c79c', '#6b5a35', '#1a1712']; } else if (mine) tag = t.f ? 'Lookouts ' + t.f : ''; else if (t.seen >= 0 && s.now - t.seen < 600) tag = G.sum(t.g) + ' crew'; else if (F[t.o]) tag = F[t.o].n;
     if (tag) { const w = tag.length * 15.5 + 34; top += `<rect x="${mx - w / 2}" y="${my + 30}" width="${w}" height="48" rx="7" fill="${st[0]}" stroke="${st[1]}" stroke-width="2.5"/><text x="${mx}" y="${my + 66}" ${font} font-weight="600" font-size="35" fill="${st[2]}">${tag}</text>`; }
   });
-  return o + '<g pointer-events="none">' + top + '</g></svg>';
+  (G.marks ? G.marks(s) : []).forEach(q => { const [mx, my] = NAMES[q.d]; mk += `<g data-a="quest" data-x="${q.k}" tabindex="0" role="button" aria-label="Somebody wants to see you in ${D[q.d].n}"><circle cx="${mx}" cy="${my - 78}" r="62" fill="#0000"/><g class="qm"><path d="M${mx} ${my - 26}l-20-26h40z" fill="#d9ae55"/><circle cx="${mx}" cy="${my - 82}" r="38" fill="#1a1712" stroke="#d9ae55" stroke-width="7"/><text x="${mx}" y="${my - 63}" ${font} font-weight="700" font-size="56" fill="#f0c35a">?</text></g></g>`; });
+  return o + '<g pointer-events="none">' + top + '</g>' + mk + '</svg>';
 }
 // ---- a street from above, for battles. One square is 100 pixels
 function field(m) {

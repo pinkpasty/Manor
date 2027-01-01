@@ -38,6 +38,8 @@ python3 -m http.server
 | `firm.js` | Loyalty, top jobs, your desk and how the families get on with each other |
 | `bank.js` | Bank jobs you plan and kit out yourself, and cars stolen to order |
 | `work.js` | Shop hold-ups, security work, shakedowns and deliveries |
+| `market.js` | The black market: prices, rumours, orders and your standing |
+| `roam.js` | Free roam: side quests from strangers on the map |
 | `tutor.js` | The tutorial and the How to play section |
 | `alive.js` | The moving map: traffic, boats, trains, weather and police |
 | `art.js`, `ui.js` | Pictures and everything on screen |
@@ -53,5 +55,6 @@ node tests/scenes.js          # check every conversation
 node tests/arms.js            # check arms dealers and joint hits
 node tests/firm.js            # check loyalty and the desk
 node tests/bank.js            # check bank jobs, cars and odd jobs
+node tests/market.js          # check the black market and side quests
 node tests/playthrough.js     # play the whole story and time each chapter
 ```
